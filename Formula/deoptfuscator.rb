@@ -1,9 +1,9 @@
 class Deoptfuscator < Formula
   desc "Undo counter-based control-flow obfuscation in Android apps"
   homepage "https://github.com/Gyoonus/deoptfuscator"
-  url "https://github.com/Gyoonus/deoptfuscator/releases/download/v2.1/deoptfuscator-v2.1-macos-arm64.tar.gz"
-  version "2.1.0"
-  sha256 "4cc691fb016f15d63074edede8d1687316d3f7332f47461182e150a779a67836"
+  url "https://github.com/Gyoonus/deoptfuscator/releases/download/v2.1.1/deoptfuscator-v2.1.1-macos-arm64.tar.gz"
+  version "2.1.1"
+  sha256 "2bf16eb7a2713837f49a51c3653a4232dd37bfc1c3d1363f1bf0fc708d231c59"
   license "MIT"
 
   livecheck do
