@@ -3,7 +3,11 @@
 [Deoptfuscator](https://github.com/Gyoonus/deoptfuscator) undoes
 counter-based control-flow obfuscation in Android apps and gives coding
 agents tools to read their code. Everything is static: no APK is installed
-or run.
+or run. The project is extending to native code: a research prototype on
+its [`research/native`](https://github.com/Gyoonus/deoptfuscator/tree/research/native#native-libraries-research-prototype)
+branch removes O-LLVM-style bogus control flow from ARM64 and x86-64 `.so`
+libraries. This formula installs the release, which does not include it
+yet.
 
 ```sh
 brew install gyoonus/tap/deoptfuscator
