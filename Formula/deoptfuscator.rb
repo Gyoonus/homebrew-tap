@@ -1,9 +1,9 @@
 class Deoptfuscator < Formula
   desc "Undo counter-based control-flow obfuscation in Android apps"
   homepage "https://github.com/Gyoonus/deoptfuscator"
-  url "https://github.com/Gyoonus/deoptfuscator/releases/download/v2.3/deoptfuscator-v2.3-macos-arm64.tar.gz"
-  version "2.3.0"
-  sha256 "344a702924d77d0ec1a74327ae8d25a3a5fbf61944fe36c9082e8aa27c919c82"
+  url "https://github.com/Gyoonus/deoptfuscator/releases/download/v2.4/deoptfuscator-v2.4-macos-arm64.tar.gz"
+  version "2.4.0"
+  sha256 "84f3b7587e18a54b611c0c18f5074b8ba16f6882886483e7d64996332aa141f2"
   license "MIT"
 
   livecheck do
@@ -24,10 +24,12 @@ class Deoptfuscator < Formula
     bin.write_exec_script libexec/"bin/redex-all"
     # The command line and the MCP server are the deoptfuscator package from
     # PyPI, at this formula's version; deobfuscate uses the redex-all above.
+    # The llm extra adds the anthropic package, which suggest-names (and the
+    # jadx plugin's "Suggest names with Claude") needs.
     (bin/"deoptfuscator").write <<~SH
       #!/bin/bash
       export REDEX="${REDEX:-#{opt_libexec}/bin/redex-all}"
-      exec "#{Formula["uv"].opt_bin}/uvx" --from "deoptfuscator==#{version}" deoptfuscator "$@"
+      exec "#{Formula["uv"].opt_bin}/uvx" --from "deoptfuscator[llm]==#{version}" deoptfuscator "$@"
     SH
   end
 
@@ -35,7 +37,9 @@ class Deoptfuscator < Formula
     <<~EOS
       `deoptfuscator` runs the deoptfuscator #{version} package from PyPI with
       uvx, which downloads it on first use. `redex-all` is on PATH, where the
-      Claude Code plugin's MCP server finds it.
+      Claude Code plugin's MCP server finds it. `deoptfuscator suggest-names`
+      sends code to the Claude API with your own credentials
+      (ANTHROPIC_API_KEY, or `ant auth login`).
     EOS
   end
 

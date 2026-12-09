@@ -21,11 +21,15 @@ macOS tarball:
   (for example the Claude Code plugin's MCP server) find it.
 - `deoptfuscator`, which runs the `deoptfuscator` package from PyPI at the
   formula's version with `uvx` (downloaded on first use). It uses the
-  `redex-all` above unless `REDEX` is set.
+  `redex-all` above unless `REDEX` is set. The package comes with its
+  `llm` extra, so `deoptfuscator suggest-names` and the jadx plugin's
+  "Suggest names with Claude" work; they send code to the Claude API with
+  your own credentials (`ANTHROPIC_API_KEY`, or `ant auth login`).
 
 ```sh
 deoptfuscator app.apk --no-sign   # -> app_deobfuscated.apk
 deoptfuscator overview app.apk
+deoptfuscator suggest-names app.apk --dry-run   # names from Claude: estimate first
 deoptfuscator mcp                 # the MCP server, over stdio
 ```
 
