@@ -1,9 +1,9 @@
 class Deoptfuscator < Formula
   desc "Undo counter-based control-flow obfuscation in Android apps"
   homepage "https://github.com/Gyoonus/deoptfuscator"
-  url "https://github.com/Gyoonus/deoptfuscator/releases/download/v2.4/deoptfuscator-v2.4-macos-arm64.tar.gz"
-  version "2.4.0"
-  sha256 "84f3b7587e18a54b611c0c18f5074b8ba16f6882886483e7d64996332aa141f2"
+  url "https://github.com/Gyoonus/deoptfuscator/releases/download/v2.5/deoptfuscator-v2.5-macos-arm64.tar.gz"
+  version "2.5.0"
+  sha256 "f0979e7317a34ace104aee9cbba368e56a5acd238ff06b322cfd7d596354ca45"
   license "MIT"
 
   livecheck do
@@ -44,6 +44,9 @@ class Deoptfuscator < Formula
   end
 
   test do
-    assert_match "DeoptfuscatorPass", shell_output("#{bin}/redex-all --show-passes")
+    passes = shell_output("#{bin}/redex-all --show-passes")
+    assert_match "DeoptfuscatorPass", passes
+    # From v2.5 on: the driver needs it for dex 037 and later input.
+    assert_match "DeoptfuscatorDeadValuesPass", passes
   end
 end
